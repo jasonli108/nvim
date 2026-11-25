@@ -102,5 +102,12 @@ opt.autowrite = true -- Automatically save before commands like :next and :make
 
 opt.diffopt = "vertical,filler,closeoff,linematch:60,internal"
 
+-- fast mode switching and key responsiveness
+opt.timeout = true
+opt.timeoutlen = 300 -- 300ms for mapped keys (e.g. jk)
+opt.ttimeout = true
+opt.ttimeoutlen = 10 -- 10ms for key codes (<Esc>), eliminating Esc lag
+opt.updatetime = 200 -- Faster update interval for diagnostics and UI
+
 -- quit or switch without saving buffer
 opt.hidden = true

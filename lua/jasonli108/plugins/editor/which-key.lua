@@ -3,7 +3,9 @@ return {
   event = "VeryLazy",
   init = function()
     vim.o.timeout = true
-    vim.o.timeoutlen = 500
+    vim.o.timeoutlen = 300
+    vim.o.ttimeout = true
+    vim.o.ttimeoutlen = 10
   end,
   opts = {
     -- your configuration comes here
