@@ -4,6 +4,36 @@ local s = ls.snippet
 local t = ls.text_node
 local i = ls.insert_node
 
+local function count_triple_double_quotes(text)
+	local count = 0
+	local idx = 1
+	while true do
+		local found = text:find('"""', idx, true)
+		if not found then
+			break
+		end
+		count = count + 1
+		idx = found + 3
+	end
+	return count
+end
+
+local function is_opening_triple_quote(line_to_cursor, matched_trigger)
+	local prefix = line_to_cursor:sub(1, #line_to_cursor - #matched_trigger)
+	if prefix:sub(-1) == '"' then
+		return false
+	end
+
+	local row = vim.api.nvim_win_get_cursor(0)[1]
+	local prev_lines = vim.api.nvim_buf_get_lines(0, 0, row - 1, false)
+	local total = count_triple_double_quotes(prefix)
+	for _, line in ipairs(prev_lines) do
+		total = total + count_triple_double_quotes(line)
+	end
+
+	return total % 2 == 0
+end
+
 ls.add_snippets("python", {
 	-- Your existing main snippet
 	s({ trig = "main", name = "main header", desc = "check if __name__ is equal to __main__" }, {
@@ -50,10 +80,16 @@ ls.add_snippets("python", {
 		t({ "", '"""' }),
 	}),
 
-	-- Updated Triple Quote snippet in the same format
-	s({ trig = '"""', name = "Triple Quote", desc = "Python multi-line docstring" }, {
-		t({ '"""', "    " }), -- The second string in the table starts a new line with indentation
-		i(1, ""), -- Placeholder for your text
-		t({ "", '"""' }), -- New line followed by closing quotes
+	s({
+		trig = '"""',
+		name = "Triple Quote",
+		desc = "Python multi-line docstring",
+		snippetType = "autosnippet",
+		wordTrig = false,
+		condition = is_opening_triple_quote,
+	}, {
+		t({ '"""', "" }),
+		i(1, ""),
+		t({ "", '"""' }),
 	}),
 })

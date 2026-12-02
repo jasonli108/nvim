@@ -140,7 +140,7 @@ return {
 	config = function(_, opts)
 		local cmp = require("cmp")
 		require("luasnip.loaders.from_vscode").lazy_load()
-		require("luasnip").config.setup({})
+		require("luasnip").config.setup({ enable_autosnippets = true })
 		cmp.setup(opts)
 	end,
 }
