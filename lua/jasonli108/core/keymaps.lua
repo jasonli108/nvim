@@ -25,9 +25,9 @@ keymap.set("n", "<leader>od", "<cmd>ObsidianToday<CR>", { desc = "new ObsidianTo
 keymap.set("n", "q", "<Nop>")
 
 -- paste from clipboard
--- keymap.set({'n', 'v'}, '<C-v>', '"+p', { desc = "paste from clipboard", noremap = true })
-keymap.set({ "v" }, "<C-v>", '"+p', { desc = "paste from clipboard", noremap = true })
 keymap.set({ "i", "c" }, "<C-v>", "<C-r>+", { desc = "paste from clipboard", noremap = true })
+-- visual block mode (since Alacritty binds <C-v> to paste)
+keymap.set({ "n", "v" }, "<C-q>", "<C-v>", { desc = "Visual block mode", noremap = true })
 -- Open Neo-tree in the current working directory
 vim.keymap.set("n", "<leader>ee", function()
 	require("neo-tree.command").execute({
